@@ -13,7 +13,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [1.36.4]
+        version: 
+        - 1.36.4
+        - 1.37.4
         os: 
           - name: build-qemu-flatcar
             iso_url: https://stable.release.flatcar-linux.net/amd64-usr/4593.2.5/flatcar_production_iso_image.iso
