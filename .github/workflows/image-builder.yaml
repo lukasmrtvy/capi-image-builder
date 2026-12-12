@@ -1,0 +1,44 @@
+name: Build image-builder Image
+on:
+  workflow_dispatch:
+
+env:
+  # IMAGE_BUILDER_REF: v0.1.55
+  IMAGE_BUILDER_REF: main
+  DESTINATION_REGISTRY: floatingcontainers
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # - name: Checkout primary repo
+      #   uses: actions/checkout@v4
+
+      - uses: actions/checkout@v7
+        with:
+          repository: kubernetes-sigs/image-builder
+          ref: ${{ env.IMAGE_BUILDER_REF }}
+          path: 'image-builder/'
+
+      # - name: Inject patches
+      #   run: |
+      #     git apply --directory="image-builder/" patches/image-builder/*.patch
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          push: true
+          context: image-builder/images/capi
+          tags: ${{ env.DESTINATION_REGISTRY }}/cluster-node-image-builder-amd64:${{ env.IMAGE_BUILDER_REF }}
