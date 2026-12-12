@@ -3,7 +3,8 @@ on:
   workflow_dispatch:
 
 env:
-  IMAGE_BUILDER_DOCKER_IMAGE:  registry.k8s.io/scl-image-builder/cluster-node-image-builder-amd64:v0.1.55
+  # IMAGE_BUILDER_DOCKER_IMAGE:  registry.k8s.io/scl-image-builder/cluster-node-image-builder-amd64:v0.1.55
+  IMAGE_BUILDER_DOCKER_IMAGE:  floatingcontainers/cluster-node-image-builder-amd64:main
 
 jobs:
   build:
